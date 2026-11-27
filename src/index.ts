@@ -50,7 +50,7 @@ app.use(
     origin: function (origin, callback) {
       // allow Postman or server-to-server requests without origin
       // if (!origin) return callback(null, true);
-      if (allowedOrigins.includes(origin)) {
+      if (allowedOrigins.includes(origin as string)) {
         callback(null, true); // echo the origin
       } else {
         callback(new Error("Not allowed by CORS"));
