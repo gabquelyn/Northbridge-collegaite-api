@@ -42,7 +42,7 @@ services:
       - .env
     depends_on:
       - redis
-    restart: on-failure
+    restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
       interval: 60s
