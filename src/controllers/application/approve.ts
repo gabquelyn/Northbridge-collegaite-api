@@ -29,9 +29,9 @@ const approveApplicationRequest = expressAsyncHandler(
         guardian,
       });
 
-    if (!application?.completed) {
-      return res.status(400).json({ message: "Application fee not paid" });
-    }
+    // if (!application?.completed) {
+    //   return res.status(400).json({ message: "Application fee not paid" });
+    // }
 
     if (application.mode == "off-site" && installment) {
       return res.status(400).json({
