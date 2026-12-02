@@ -58,51 +58,51 @@ const approveApplicationRequest = expressAsyncHandler(
     if (installment) application.installment = true;
 
     let url;
-    if (totalPrice) {
-      const response = await initializePayment({
-        amount: installment ? totalPrice * 0.6 : totalPrice,
-        discount: application?.discount ,
-        email: guardian.email,
-        metadata: {
-          applicationId: application._id,
-        },
-        applicationId: application._id,
-        customerName: guardian.name,
-      });
+    // if (totalPrice) {
+    //   const response = await initializePayment({
+    //     amount: installment ? totalPrice * 0.6 : totalPrice,
+    //     discount: application?.discount ,
+    //     email: guardian.email,
+    //     metadata: {
+    //       applicationId: application._id,
+    //     },
+    //     applicationId: application._id,
+    //     customerName: guardian.name,
+    //   });
 
-      if (response.status && response.data?.authorization_url) {
-        url = response.data.authorization_url;
-      }
-    }
+    //   if (response.status && response.data?.authorization_url) {
+    //     url = response.data.authorization_url;
+    //   }
+    // }
 
-    const { html } = compileEmail("payment", {
-      date: new Date().getDate(),
-      studentName: `${firstName} ${lastName}`,
-      program: application.programs.join(", "),
-      academicYear: new Date().getFullYear(),
-      paymentUrl: url,
-      campus:
-        application.mode == "off-site"
-          ? "Northbridge Collegiate Online"
-          : "Northbridge Collegiate Onsite",
-    });
+    // const { html } = compileEmail("payment", {
+    //   date: new Date().getDate(),
+    //   studentName: `${firstName} ${lastName}`,
+    //   program: application.programs.join(", "),
+    //   academicYear: new Date().getFullYear(),
+    //   paymentUrl: url,
+    //   campus:
+    //     application.mode == "off-site"
+    //       ? "Northbridge Collegiate Online"
+    //       : "Northbridge Collegiate Onsite",
+    // });
 
-    await emailQueue.add(
-      "deliver",
-      {
-        to: guardian.email,
-        html,
-        subject: "Official Admission Notice — Northbridge Collegiate",
-      },
-      { jobId: uuid() },
-    );
+    // await emailQueue.add(
+    //   "deliver",
+    //   {
+    //     to: guardian.email,
+    //     html,
+    //     subject: "Official Admission Notice — Northbridge Collegiate",
+    //   },
+    //   { jobId: uuid() },
+    // );
     await application.save();
 
     application.granted = true;
     await application.save();
 
     return res.status(200).json({
-      message: "Admission granted and payment link sent",
+      message: "Admission granted",
     });
   },
 );
